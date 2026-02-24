@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Diagnostic Telemetry Harness",
+  "version": "1.0",
+  "description": "Diagnostic telemetry harness that captures screenshots, network, and console errors.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "identity",
+    "desktopCapture",
+    "offscreen",
+    "storage"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "oauth2": {
+    "client_id": "379134837742-20cvpsu33b9lkdno79d3cvs7k5o9jcl8.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/drive.file",
+      "https://www.googleapis.com/auth/spreadsheets"
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["telemetry.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["relay.js", "selection.js"],
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

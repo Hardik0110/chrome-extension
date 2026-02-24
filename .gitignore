@@ -1,0 +1,16 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Chrome/Extension
+*.pem
+*.crx
+.gemini/
+brain/
+logs/
+
+# Development
+node_modules/
+.env
+.idea/
+.vscode/
